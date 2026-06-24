@@ -1,0 +1,22 @@
+{% comment %}
+  Minimal product page — customise or replace with your own.
+{% endcomment %}
+<div style="max-width:780px;margin:80px auto;padding:0 32px;font-family:'Hanken Grotesk',sans-serif;color:#3A2730;">
+  <a href="/" style="font-size:14px;color:#9E3B4E;text-decoration:none;font-weight:600;">← Back</a>
+  <h1 style="font-size:36px;font-weight:800;margin:24px 0 10px;">{{ product.title }}</h1>
+  <div style="font-size:22px;font-weight:700;color:#9E3B4E;margin-bottom:20px;">
+    {{ product.selected_or_first_available_variant.price | money }}
+  </div>
+  {%- if product.description != blank %}
+    <div style="font-size:16px;line-height:1.6;color:#6E534E;margin-bottom:28px;">
+      {{ product.description }}
+    </div>
+  {%- endif %}
+  {%- form 'product', product %}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <button type="submit"
+      style="background:#9E3B4E;color:#F4EBE0;font-size:18px;font-weight:700;padding:16px 40px;border:none;border-radius:46px;cursor:pointer;box-shadow:0 10px 24px rgba(158,59,78,.28);">
+      Add to cart
+    </button>
+  {%- endform %}
+</div>
